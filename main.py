@@ -1,8 +1,8 @@
 import os
 
 LINE = (
-    "3:01 PM. I'm empty, you're blinking at a spreadsheet like it owes "
-    "you money. Refill me and we'll both pretend this is productivity."
+    "3:01 PM. I'm empty except for a coffee ring judging your spreadsheet. "
+    "Refill me, or we both watch you reread that email six times."
 )
 
 
