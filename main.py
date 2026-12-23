@@ -1,16 +1,41 @@
-import os
+"""A text message from an empty mug, sent at 3:01 PM sharp.
 
-LINE = (
-    "3:01 PM. I'm empty except for a coffee ring judging your spreadsheet. "
-    "Refill me, or we both watch you reread that email six times."
-)
+The mug opens with the time, complains about the coffee ring it
+is left holding, and closes with an ultimatum about that email.
+One line, under 160 characters, written out to /output/entry.txt.
+"""
+
+import os
+from pathlib import Path
+
+TIMESTAMP = "3:01 PM. "
+COMPLAINT = "I'm empty except for a coffee ring judging your spreadsheet. "
+ULTIMATUM = "Refill me, or we both watch you reread that email six times."
+LINE = TIMESTAMP + COMPLAINT + ULTIMATUM
+
+OUTPUT_DIR = Path("/output")
+OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
+MAX_CHARS = 160
+
+
+def check_text_message(text):
+    """The mug gets one text, not a thread: single line, capped."""
+    if not text.startswith("3:01 PM."):
+        raise ValueError("the mug always timestamps its complaints")
+    if "\n" in text or "\r" in text:
+        raise ValueError("one text message, one line")
+    if len(text) > MAX_CHARS:
+        raise ValueError(f"text runs {len(text)} chars, too long to send")
+    if "Refill me" not in text:
+        raise ValueError("the mug forgot to ask for coffee")
+    return text
 
 
 def main():
-    assert 1 <= len(LINE) <= 160 and "\n" not in LINE
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    message = check_text_message(LINE)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    OUTPUT_FILE.write_text(message + "\n", encoding="utf-8")
+    print(f"mug texted {len(message)} characters of disappointment")
 
 
 if __name__ == "__main__":
