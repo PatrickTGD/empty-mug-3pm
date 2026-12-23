@@ -35,6 +35,7 @@ def main():
     message = check_text_message(LINE)
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     OUTPUT_FILE.write_text(message + "\n", encoding="utf-8")
+    # No read receipt is expected; coffee is the only reply wanted.
     print(f"mug texted {len(message)} characters of disappointment")
 
 
